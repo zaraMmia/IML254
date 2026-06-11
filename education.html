@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>My Magical Education Journey</title>
+  <style>
+    body {
+      /* Disney Pink & Rose Gold gradient background */
+      background: linear-gradient(135deg, #ffe0f0 0%, #ffc1e3 50%, #ffb6c1 100%);
+      background-attachment: fixed;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .education-layout-box {
+      display: block;
+      width: 100%;
+      max-width: 850px; 
+      margin: 40px auto;
+      padding: 0 15px;
+      box-sizing: border-box;
+    }
+
+    /* Main Card with soft pink glow and a rose gold border */
+    .education-card {
+      background: rgba(255, 255, 255, 0.98);
+      border-radius: 24px;
+      box-shadow: 0 15px 35px rgba(255, 182, 193, 0.4);
+      padding: 40px;
+      box-sizing: border-box;
+      border: 3px solid #ffb6c1; /* Rose gold / Pink dust border */
+    }
+
+    .education-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .education-header h2 {
+      color: #b01e63; /* Deep pink for heading */
+      margin: 0 0 8px 0;
+      font-size: 2.3rem;
+      letter-spacing: 1px;
+    }
+
+    .education-tagline {
+      color: #ff69b4; /* Hot pink for tagline */
+      font-weight: 600;
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    /* --- TIMELINE STRUCTURE --- */
+    .education-timeline {
+      position: relative;
+      border-left: 3px dashed #ffc0cb; /* Soft pink timeline line */
+      margin-left: 20px;
+      padding-left: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 35px;
+      margin-bottom: 45px;
+    }
+    
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -41px; 
+      top: 5px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(255, 105, 180, 0.8);
+    }
+    
+    .dot-pink { background: #ff69b4; border: 2px solid #fff; }
+    .dot-blue { background: #0288d1; border: 2px solid #fff; }
+
+    .timeline-date {
+      display: inline-block;
+      font-weight: bold;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+    
+    .date-pink { color: #ff69b4; }
+    .date-blue { color: #0288d1; }
+
+    /* Flex container for Logo + Text */
+    .edu-school-header-block {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      margin-bottom: 15px;
+    }
+
+    .edu-school-logo {
+      width: 75px;
+      height: auto;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(255,182,193,0.3);
+      background: white;
+      padding: 3px;
+    }
+
+    .edu-details-text {
+      flex: 1;
+    }
+
+    .edu-details-text h3 {
+      margin: 0 0 5px 0;
+      color: #8c194f; /* Deep rose for subheading */
+      font-size: 1.3rem;
+    }
+
+    .institution {
+      margin: 0 0 5px 0;
+      font-weight: 600;
+      color: #616161;
+    }
+
+    .description {
+      margin: 0 0 15px 0;
+      color: #424242;
+      line-height: 1.6;
+    }
+
+    /* TikTok Link Styling */
+    .timeline-media-links {
+      margin: 12px 0;
+    }
+
+    .edu-tiktok-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff0f5; 
+      border: 1px solid #ffc0cb;
+      padding: 6px 14px;
+      border-radius: 20px;
+      text-decoration: none;
+      color: #b01e63;
+      font-size: 0.85rem;
+      font-weight: bold;
+      transition: all 0.2s ease;
+    }
+
+    .edu-tiktok-link:hover {
+      background: #ff69b4;
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* Skills Tag Styling */
+    .skills-learned {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .skill-tag {
+      background: #fff0f5; 
+      color: #b01e63;
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid #ffc0cb;
+    }
+
+    /* --- DISNEY STYLE SUBJECTS TABLE --- */
+    .subjects-section-title {
+      color: #b01e63;
+      font-size: 1.6rem;
+      margin: 40px 0 20px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 2px dashed #ffc0cb;
+      padding-bottom: 8px;
+    }
+
+    .disney-table-wrapper {
+      overflow-x: auto;
+      margin-top: 15px;
+      border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(255,182,193,0.1);
+    }
+
+    .disney-subjects-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      text-align: left;
+    }
+
+    .disney-subjects-table th {
+      background: linear-gradient(135deg, #ff69b4 0%, #b01e63 100%);
+      color: #ffffff;
+      padding: 14px 16px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+    }
+
+    .disney-subjects-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid #fff0f5;
+      color: #333333;
+      font-size: 0.9rem;
+      vertical-align: top;
+      line-height: 1.5;
+    }
+
+    .disney-subjects-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .disney-subjects-table tr:hover {
+      background-color: #fff8fb; 
+    }
+
+    .subject-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-weight: bold;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+    }
+
+    /* Custom subject badge colors */
+    .bg-history { background: #fff3e0; color: #e65100; border: 1px solid #ffe0b2; }
+    .bg-metadata { background: #e0f7fa; color: #006064; border: 1px solid #b2ebf2; }
+    .bg-bm { background: #f1f8e9; color: #33691e; border: 1px solid #dcedc8; }
+    .bg-science { background: #e3f2fd; color: #0d47a1; border: 1px solid #bbdefb; }
+    .bg-sastera { background: #fce4ec; color: #880e4f; border: 1px solid #f8bbd0; }
+
+    .memory-tip-box {
+      background: #fffde7;
+      border-left: 3px solid #fbc02d;
+      padding: 6px 10px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      color: #5d4037;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="education-layout-box">
+  <div class="education-card">   
+    
+    <!-- Header -->
+    <div class="education-header">
+      <h2>✨ My Magical Journey ✨</h2>
+      <p class="education-tagline">🏰 "Where dreams and academic milestones come true"</p>
+    </div>
+    
+    <!-- Timeline Section -->
+    <div class="education-timeline">
+      
+      <!-- ITEM 1: UiTM -->
+      <div class="timeline-item">
+        <div class="timeline-dot dot-pink"></div>
+        <div class="timeline-content">
+          <span class="timeline-date date-pink">2024 - Present</span>
+          
+          <div class="edu-school-header-block">
+            <img src="image/uitm logo.png" alt="UiTM Logo" class="edu-school-logo" />
+            
+            <div class="edu-details-text">
+              <h3>Diploma of Information Science</h3>
+              <p class="institution">Universiti Teknologi MARA</p>
+              <p class="description">Exploring the vast kingdoms of Information Science alongside essential computer foundations.</p>
+              
+              <div class="timeline-media-links">
+                <a href="https://www.tiktok.com/@uitm.kedah?_r=1&_t=ZS-96xeqdgiTHZ" target="_blank" rel="noopener noreferrer" class="edu-tiktok-link">
+                  <span class="tiktok-icon">🎬</span> Explore UiTM on TikTok
+                </a>
+              </div> 
+
+              <div class="skills-learned">
+                <span class="skill-tag">UI/UX Design</span>
+                <span class="skill-tag">HTML/CSS/JS</span>
+                <span class="skill-tag">Database Management</span>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+
+      <!-- ITEM 2: High School -->
+      <div class="timeline-item">
+        <div class="timeline-dot dot-blue"></div>
+        <div class="timeline-content">
+          <span class="timeline-date date-blue">2022 - 2024</span>
+
+          <div class="edu-school-header-block">
+            <img src="image/logo sekolah.jpg" alt="School Logo" class="edu-school-logo" />
+            
+            <div class="edu-details-text">
+              <h3>Sastera dan Perniagaan</h3>
+              <p class="institution">Sekolah Menengah Dato' Haji Mohd Taib</p>
+              <p class="description">Graduated with excellent Sijil Pelajaran Malaysia (SPM) honors, celebrating a place on the top 5 students' register.</p>
+
+              <div class="timeline-media-links">
+                <a href="https://www.tiktok.com/@smkdatohjmohdtaib?_r=1&_t=ZS-96ytuBSCDQ7" target="_blank" rel="noopener noreferrer" class="edu-tiktok-link">
+                  <span class="tiktok-icon">🎬</span> Explore High School on TikTok
+                </a>
+              </div>
+
+              <div class="skills-learned">
+                <span class="skill-tag">Literature</span>
+                <span class="skill-tag">Business Studies</span>
+                <span class="skill-tag">Arts</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div> <!-- End Timeline -->
+
+
+    <!-- --- FAVORITE SUBJECTS SECTION --- -->
+    <h3 class="subjects-section-title">📚 My Favorite Magic Subjects</h3>
+    
+    <div class="disney-table-wrapper">
+      <table class="disney-subjects-table">
+        <thead>
+          <tr>
+            <th style="width: 22%;">Subject</th>
+            <th style="width: 38%;">Why I Love It</th>
+            <th style="width: 40%;">Magical Memory Keys (To Remember Easily!)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="subject-badge bg-history">History</span></td>
+            <td>Understanding the stories, ancient empires, and roots of how our modern world was built over time.</td>
+            <td>
+              <strong>Mind-Mapping Timelines:</strong> Draw out historical event sequences like a storybook trail.
+              <div class="memory-tip-box">
+                💡 <em>Disney Tip:</em> Treat historical figures like characters in an epic Disney movie plot!
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td><span class="subject-badge bg-metadata">Metadata</span></td>
+            <td>Learning how data is structured and organized behind the scenes—essentially the digital library map of the world.</td>
+            <td><strong>The "Tagging" Analogy:</strong> Think of metadata like the magic sorting hat or a labeling system for target information. Group fields into categories (Who, What, When) to remember schemas.</td>
+          </tr>
+          <tr>
+            <td><span class="subject-badge bg-bm">Bahasa Melayu</span></td>
+            <td>Appreciating the beautiful flow of Tatabahasa, building expressive Komsas interpretations, and creating fluent essays.</td>
+            <td><strong>Formula for Peribahasa:</strong> Link specific idioms (peribahasa) to vivid everyday imagery or favorite stories so they pop up easily during exam sessions.</td>
+          </tr>
+          <tr>
+            <td><span class="subject-badge bg-science">Science</span></td>
+            <td>Discovering how the natural world operates, from biological ecosystems to computing rules.</td>
+            <td><strong>Visual Association:</strong> Use colorful flowcharts and dynamic diagrams to make abstract theories stick instantly.</td>
+          </tr>
+          <tr>
+            <td><span class="subject-badge bg-sastera">Sastera</span></td>
+            <td>Diving deep into expressive writing, poetry, arts, and the creative side of the human mind.</td>
+            <td><strong>Emotional Connection:</strong> Relate the themes and classic literature quotes to modern situations or story arcs.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div> <!-- End Card -->
+</div> <!-- End Box -->
+
+</body>
+</html>

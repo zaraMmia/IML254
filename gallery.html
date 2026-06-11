@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <title>📸 My Magical Gallery</title>
+  <style>
+    body {
+      /* Disney Pink & Rose Gold gradient background */
+      background: linear-gradient(135deg, #ffe0f0 0%, #ffc1e3 50%, #ffb6c1 100%);
+      background-attachment: fixed;
+      margin: 0;
+      padding: 0;
+      color: #333333;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Magical Disney Pink Navigation Bar */
+    nav {
+      background: linear-gradient(135deg, #ff69b4 0%, #b01e63 100%);
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(176, 30, 99, 0.2);
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+      transition: all 0.2s ease;
+      display: inline-block;
+    }
+
+    nav a:hover {
+      color: #ffe0f0;
+      transform: scale(1.1); /* Slight pop effect on hover */
+    }
+
+    /* Main Container with a soft white glow */
+    .gallery-container {
+      max-width: 800px;
+      margin: 40px auto;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 24px;
+      padding: 40px 20px;
+      box-shadow: 0 15px 35px rgba(255, 182, 193, 0.4);
+      border: 3px solid #ffb6c1;
+      text-align: center;
+    }
+
+    /* Main Title Styling */
+    .gallery-title {
+      color: #b01e63;
+      font-size: 2.2rem;
+      margin-bottom: 40px;
+      letter-spacing: 1px;
+    }
+
+    /* Individual Memory Post blocks */
+    .gallery-item {
+      margin-bottom: 45px;
+      padding-bottom: 20px;
+      border-bottom: 2px dashed #ffc0cb;
+    }
+
+    .gallery-item:last-child {
+      border-bottom: none; /* Removes the line for the last item */
+      margin-bottom: 0;
+    }
+
+    .gallery-item h2 {
+      color: #8c194f;
+      font-size: 1.4rem;
+      text-transform: capitalize;
+      margin-top: 0;
+      margin-bottom: 15px;
+    }
+
+    /* Styled Image Frames to look like magical snapshots */
+    .gallery-img {
+      width: 220px;
+      height: 480px;
+      object-fit: cover; /* Prevents your images from looking stretched */
+      border: 6px solid #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(255, 105, 180, 0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-img:hover {
+      transform: scale(1.03) rotate(1deg); /* Magical tilt when hovering */
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav>
+    <a href="index.html">🏠 HOME</a>
+    <a href="about me.html">🙋‍♀️ ABOUT ME</a>
+    <a href="education.html">🎓 EDUCATION</a>
+    <a href="family.html">👨‍👩‍👧‍👦 FAMILY</a>
+    <a href="my contact.html">📞 CONTACT ME</a>
+    <a href="gallery.html">📸 MY GALLERY</a>
+  </nav>
+
+  <!-- Gallery Main Content Card -->
+  <div class="gallery-container">
+    
+    <h1 class="gallery-title">✨ My Magical Memories ✨</h1>
+
+    <!-- Memory 1 -->
+    <div class="gallery-item">
+      <h2>✨ raya 2026 ✨</h2>
+      <img src="image/solo raya.jpg" alt="Raya Solo" class="gallery-img">
+    </div>
+
+    <!-- Memory 2 -->
+    <div class="gallery-item">
+      <h2>✨ open house fit ✨</h2>
+      <img src="image/raya4.jpg" alt="Open House Fit" class="gallery-img">
+    </div>
+
+    <!-- Memory 3 -->
+    <div class="gallery-item">
+      <h2>✨ alor setar fit ✨</h2>
+      <img src="image/ohsome.jpg" alt="Alor Setar Fit" class="gallery-img">
+    </div>
+
+    <!-- Memory 4 -->
+    <div class="gallery-item">
+      <h2>✨ raya fit day 3 ✨</h2>
+      <img src="image/mirror coach.jpg" alt="Raya Fit Day 3" class="gallery-img">
+    </div>
+
+<!-- Memory 5 -->
+    <div class="gallery-item">
+      <h2>✨ llao llao hunting ✨</h2>
+      <img src="image/mirror.jpg" alt="LlaoLlao Hunting" class="gallery-img">
+    </div>
+
+<!-- Memory 6 -->
+    <div class="gallery-item">
+      <h2>✨ fit go shopping ✨</h2>
+      <img src="image/mirror sentra.jpg" alt="Fit Go Shopping" class="gallery-img">
+    </div>
+
+<!-- Memory 7 -->
+    <div class="gallery-item">
+      <h2>✨ raya fit day 4 ✨</h2>
+      <img src="image/outfit maroon.jpg" alt="Raya fit Day 4" class="gallery-img">
+    </div>
+
+<!-- Memory 8 -->
+    <div class="gallery-item">
+      <h2>✨ raya haji fit ✨</h2>
+      <img src="image/raya haji26.jpg" alt="Raya Haji Fit" class="gallery-img">
+    </div>
+
+<!-- Memory 8 -->
+    <div class="gallery-item">
+      <h2>✨girls day with atirah✨</h2>
+      <img src="image/with atirah.jpg" alt="Girls Day With Atirah" class="gallery-img">
+    </div>
+
+<!-- Memory 9 -->
+    <div class="gallery-item">
+      <h2>✨with my girls✨</h2>
+      <img src="image/w girls.jpg" alt="With My Girls" class="gallery-img">
+    </div>
+
+  </div>
+
+</body>
+</html>

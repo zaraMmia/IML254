@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ My Enchanted Hobbies ✨</title>
+    <style>
+        /* Base Fairy-tale Page Setup */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            /* Dreamy magical pink, cream, and violet background */
+            background: linear-gradient(135deg, #fff0f5 0%, #fff9e6 50%, #f3e5f5 100%);
+            color: #4a2c3a;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Container & Elegant Header */
+        .hobbies-container {
+            max-width: 950px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            padding: 40px 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(244, 143, 177, 0.35);
+            border: 2px solid #f8bbd0;
+        }
+
+        h1 {
+            text-align: center;
+            color: #880e4f; /* Royal Deep Pink */
+            font-size: 2.8rem;
+            font-weight: normal;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-style: italic;
+            color: #ad1457;
+            margin-bottom: 45px;
+            font-size: 1.1rem;
+        }
+
+        /* Hobbies Row/Grid Display */
+        .hobby-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        /* Individual Hobby Row Box */
+        .hobby-row {
+            display: flex;
+            background: #ffe4e1; /* Soft Misty Rose Pink */
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid #f48fb1;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+        }
+
+        .hobby-row:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(216, 27, 96, 0.2);
+            border-color: #ffd700; /* Turns Royal Gold on Hover */
+        }
+
+        /* Visual Frame Column */
+        .hobby-image-cell {
+            width: 220px;
+            min-width: 220px;
+            height: 220px;
+            background-color: #f8bbd0;
+            position: relative;
+        }
+
+        .hobby-image-cell img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Crown Badge inside the image */
+        .magic-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            border: 1px solid #ffd700;
+        }
+
+        /* Story Details Column */
+        .hobby-info-cell {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            flex-grow: 1;
+        }
+
+        .hobby-title {
+            font-size: 1.6rem;
+            color: #880e4f;
+            margin-bottom: 6px;
+            font-weight: normal;
+        }
+
+        .hobby-theme {
+            font-size: 0.85rem;
+            color: #b58900; /* Gold details */
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .hobby-description {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #4a2c3a;
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 768px) {
+            .hobby-row {
+                flex-direction: column;
+            }
+            .hobby-image-cell {
+                width: 100%;
+                height: 200px;
+            }
+            h1 {
+                font-size: 2.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hobbies-container">
+        <h1>✨ Inside My Storybook ✨</h1>
+        <p class="subtitle">Welcome to my kingdom! These are the creative passions and magical hobbies that make my world colorful.</p>
+
+        <div class="hobby-grid">
+            
+            <div class="hobby-row">
+                <div class="hobby-image-cell">
+                    <span class="magic-badge">🍳 Tiana's Kitchen</span>
+                    <img src="image/cooking.jpg" alt="Cooking Hobby">
+                </div>
+                <div class="hobby-info-cell">
+                    <div class="hobby-title">The Art of Cooking</div>
+                    <div class="hobby-theme">Inspired by Princess Tiana</div>
+                    <div class="hobby-description">
+                        Much like Tiana, the kitchen is where my creativity comes alive! I love experimenting with sweet recipes, traditional flavors, and baking delicious treats for my family. Trying out new dishes feels like creating a fresh sprinkle of magic.
+                    </div>
+                </div>
+            </div>
+
+            <div class="hobby-row">
+                <div class="hobby-image-cell">
+                    <span class="magic-badge">💄 Royal Vanity</span>
+                    <img src="image/makeup.jpg" alt="Makeup Hobby">
+                </div>
+                <div class="hobby-info-cell">
+                    <div class="hobby-title">Makeup & Glamour</div>
+                    <div class="hobby-theme">Inspired by Cinderella's Transformation</div>
+                    <div class="hobby-description">
+                        I enjoy the artistry behind makeup! Exploring bright color palettes, designing neat digital catalogs to organize beauty products, and creating beautiful looks is my favorite way to express my personal style and artistic flair.
+                    </div>
+                </div>
+            </div>
+
+            <div class="hobby-row">
+                <div class="hobby-image-cell">
+                    <span class="magic-badge">👑 Tower Cinema</span>
+                    <img src="image/disney.jpg" width="5" height="5""alt="Rapunzel Movie Hobby">
+                </div>
+                <div class="hobby-info-cell">
+                    <div class="hobby-title">Watching Movies (Tangled!)</div>
+                    <div class="hobby-theme">Inspired by Rapunzel</div>
+                    <div class="hobby-description">
+                        Whenever I need inspiration, I step into the magical world of cinema. My absolute comfort movie is Disney's *Tangled*! Rapunzel's adventurous, passionate soul and the spectacular floating lantern scene always fill me with wonderful dreams.
+                    </div>
+                </div>
+            </div>
+
+            <div class="hobby-row">
+                <div class="hobby-image-cell">
+                    <span class="magic-badge">🗺️ A Whole New World</span>
+                    <img src="image/travel.jpg" alt="Travel Hobby">
+                </div>
+                <div class="hobby-info-cell">
+                    <div class="hobby-title">Exploring & Traveling</div>
+                    <div class="hobby-theme">Inspired by Jasmine & Rapunzel's Adventures</div>
+                    <div class="hobby-description">
+                        There is so much to see beyond the castle walls! Whether it's capturing scenic pictures of cool misty hills, exploring beautiful mountain escapes, or gathering lovely photo galleries from across the country, wandering to new places is my true joy.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homepage Video & Image Slider</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        /* Slider Container */
+        .slider-container {
+            position: relative;
+            max-width: 1000px; /* Adjust the width as needed */
+            height: 562px;     /* 16:9 Aspect Ratio */
+            margin: 40px auto;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Slides Wrapper */
+        .slider {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        /* Individual Slide */
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+            background-color: #000;
+        }
+
+        /* Make images and videos fill the slide */
+        .slide img, 
+        .slide video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures content covers the area without distorting */
+        }
+
+        /* Overlay text (Optional) */
+        .slide-caption {
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            color: #fff;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 15px 25px;
+            border-radius: 5px;
+            max-width: 400px;
+        }
+
+        .slide-caption h2 {
+            margin-bottom: 5px;
+            font-size: 24px;
+        }
+
+        /* Navigation Buttons */
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.7);
+            color: #333;
+            border: none;
+            padding: 15px 20px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: background 0.3s, color 0.3s;
+            z-index: 10;
+        }
+
+        .nav-btn:hover {
+            background: #333;
+            color: #fff;
+        }
+
+        .prev-btn { left: 20px; }
+        .next-btn { right: 20px; }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .slider-container {
+                height: 400px;
+            }
+            .slide-caption {
+                left: 20px;
+                bottom: 20px;
+                right: 20px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slider-container">
+        <button class="nav-btn prev-btn" onclick="moveSlide(-1)">&#10094;</button>
+        <button class="nav-btn next-btn" onclick="moveSlide(1)">&#10095;</button>
+
+        <div class="slider">
+            
+            <div class="slide">
+                <img src="image/banner3.png">
+                <div class="slide-caption">
+                   
+                  
+                </div>
+            </div>
+
+        
+
+        </div>
+    </div>
+
+    <script>
+        const slider = document.querySelector('.slider');
+        const slides = document.querySelectorAll('.slide');
+        let currentIndex = 0;
+
+        function updateSlider() {
+            // Move the slider using CSS transform
+            slider.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+            // Smart Video Handling: Play video if it's the active slide, pause if it isn't.
+            slides.forEach((slide, index) => {
+                const video = slide.querySelector('video');
+                if (video) {
+                    if (index === currentIndex) {
+                        video.play().catch(error => console.log("Autoplay prevented:", error));
+                    } else {
+                        video.pause();
+                    }
+                }
+            });
+        }
+
+        function moveSlide(direction) {
+            currentIndex += direction;
+
+            // Loop back to start or end
+            if (currentIndex >= slides.length) {
+                currentIndex = 0;
+            } else if (currentIndex < 0) {
+                currentIndex = slides.length - 1;
+            }
+
+            updateSlider();
+        }
+
+        // Initialize the first slide behavior (triggers video if slide 1 happens to be a video)
+        updateSlider();
+    </script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me - My Movie List</title>
+    <style>
+        /* Base Page Styles */
+        body {
+            font-family: 'Georgia', serif;
+            background-color: #fff0f5; /* Lavender Blush / Soft Pink */
+            color: #4a2c3a;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Container & Header */
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(244, 143, 177, 0.3);
+            border: 2px solid #f8bbd0;
+        }
+
+        h1 {
+            text-align: center;
+            color: #d81b60; /* Deep Pink */
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-style: italic;
+            color: #ad1457;
+            margin-bottom: 30px;
+        }
+
+        /* Movie Display Grid Structure */
+        .movie-table {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Rows designed like custom blocks */
+        .movie-row {
+            display: flex;
+            background: #ffe4e1; /* Misty Rose Pink */
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #f48fb1;
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .movie-row:hover {
+            transform: scale(1.01);
+            box-shadow: 0 4px 12px rgba(216, 27, 96, 0.15);
+        }
+
+        /* Image Column */
+        .movie-poster-cell {
+            width: 160px;
+            min-width: 160px;
+            height: 220px;
+            background-color: #f8bbd0;
+        }
+
+        .movie-poster-cell img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Content Data Column */
+        .movie-info-cell {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            flex-grow: 1;
+        }
+
+        .movie-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #880e4f;
+            margin-bottom: 8px;
+        }
+
+        .movie-meta {
+            font-size: 0.9rem;
+            color: #c2185b;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .movie-description {
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #4a2c3a;
+        }
+
+        /* Responsive Design for Mobile Devices */
+        @media (max-width: 600px) {
+            .movie-row {
+                flex-direction: column;
+            }
+            .movie-poster-cell {
+                width: 100%;
+                height: 250px;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>✨ About Me: My Royal Movie List ✨</h1>
+        <p class="subtitle">Welcome to my favorite corner of the world! Here are the comfort movies that make me feel like royalty.</p>
+
+        <div class="movie-table">
+            
+            <!-- Movie 1 -->
+            <div class="movie-row">
+                <div class="movie-poster-cell">
+                    <img src="https://i.ebayimg.com/images/g/WaUAAOSwd4tTreij/s-l1200.jpg" alt="Tangled Movie Poster">
+                </div>
+                <div class="movie-info-cell">
+                    <div class="movie-title">Tangled (2010)</div>
+                    <div class="movie-meta">Favorite Princess: Rapunzel</div>
+                    <div class="movie-description">
+                        This is my absolute favorite! The lantern scene is purely magical, and I love Rapunzel's creative, energetic spirit. Plus, Flynn Rider and Maximus always make me laugh.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Movie 2 -->
+            <div class="movie-row">
+                <div class="movie-poster-cell">
+                    <img src="https://i.ebayimg.com/images/g/L9sAAOSwoRZheeBF/s-l1200.jpg" alt="Cinderella Movie Poster">
+                </div>
+                <div class="movie-info-cell">
+                    <div class="movie-title">Cinderella (1950)</div>
+                    <div class="movie-meta">Favorite Princess: Cinderella</div>
+                    <div class="movie-description">
+                        A timeless classic. It reminds me that no matter how tough things get, kindness, hope, and a little bit of faith can completely transform your life. The dress transformation is iconic!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Movie 3 -->
+            <div class="movie-row">
+                <div class="movie-poster-cell">
+                    <img src="https://i.ebayimg.com/images/g/bH0AAOSwoudW5I-4/s-l400.jpg" alt="Sleeping Beauty Movie Poster">
+                </div>
+                <div class="movie-info-cell">
+                    <div class="movie-title">Sleeping Beauty (1959)</div>
+                    <div class="movie-meta">Favorite Princess: Aurora</div>
+                    <div class="movie-description">
+                        The art style in this movie is like a moving tapestry. I love the beautiful forest scenes, the classic songs, and the constant magical bickering between Flora, Fauna, and Merryweather.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
+</body>
+</html>

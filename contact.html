@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Contact Royalty ✨</title>
+    <style>
+        /* Base Fairy-tale Page Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            /* Magical, dreaming pastel pink gradient */
+            background: linear-gradient(135deg, #fff0f5 0%, #ffdeeb 50%, #f3e5f5 100%);
+            color: #4a2c3a;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Glassmorphism Magical Contact Card Layout */
+        .disney-container {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            box-shadow: 0 12px 35px rgba(244, 143, 177, 0.4);
+            border: 2px solid #f8bbd0;
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* Left Side: Enchanted Castle Information Panel */
+        .magic-panel {
+            flex: 1;
+            background: linear-gradient(135deg, #ad1457, #6a1b9a); /* Royal Pink to Imperial Violet */
+            color: #fff;
+            padding: 45px 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .magic-panel h2 {
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+            font-weight: normal;
+            letter-spacing: 1px;
+            text-shadow: 0px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .magic-panel p {
+            color: #f3e5f5;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        /* Royal Contact Links */
+        .royal-details {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .royal-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.1rem;
+        }
+
+        .royal-item .emoji {
+            font-size: 1.6rem;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+        }
+
+        .royal-item a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s, transform 0.3s;
+            border-bottom: 1px dashed rgba(255,255,255,0.4);
+            padding-bottom: 2px;
+        }
+
+        .royal-item a:hover {
+            color: #ffd700; /* Royal Gold on hover */
+            border-bottom-color: #ffd700;
+        }
+
+        /* Magic Social Handles Section */
+        .scroll-socials {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .scroll-socials h4 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #ea80fc;
+            margin-bottom: 4px;
+            font-weight: bold;
+        }
+
+        .magic-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 1rem;
+            padding: 10px 16px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            transition: all 0.3s ease;
+            width: fit-content;
+        }
+
+        /* Pixie dust brand hover states */
+        .magic-link.instagram:hover { 
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            box-shadow: 0 4px 15px rgba(221, 42, 123, 0.4);
+            transform: scale(1.05);
+        }
+        .magic-link.tiktok:hover { 
+            background: #000000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            transform: scale(1.05);
+            color: #00f2fe;
+        }
+
+        /* Right Side: Royal Scroll Scroll Form Panel */
+        .scroll-panel {
+            flex: 1.3;
+            padding: 45px;
+        }
+
+        .scroll-panel h3 {
+            font-size: 1.8rem;
+            color: #880e4f;
+            margin-bottom: 25px;
+            font-weight: normal;
+        }
+
+        .magic-group {
+            margin-bottom: 22px;
+        }
+
+        .magic-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: #ad1457;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .magic-group input, 
+        .magic-group textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #f8bbd0;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Georgia', serif;
+            color: #4a2c3a;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .magic-group input:focus, 
+        .magic-group textarea:focus {
+            border-color: #ba68c8;
+            box-shadow: 0 0 8px rgba(186, 104, 200, 0.4);
+            background: #fff;
+        }
+
+        /* Pixie Dust Call to Action Button */
+        .pixie-btn {
+            background: linear-gradient(135deg, #ff4081, #ec407a);
+            color: #fff;
+            border: none;
+            padding: 16px 30px;
+            font-size: 1.1rem;
+            font-family: 'Georgia', serif;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(236, 64, 122, 0.4);
+            letter-spacing: 1px;
+        }
+
+        .pixie-btn:hover {
+            background: linear-gradient(135deg, #ec407a, #d81b60);
+            box-shadow: 0 6px 20px rgba(216, 27, 96, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Mobile Device Optimization */
+        @media (max-width: 768px) {
+            .disney-container {
+                flex-direction: column;
+            }
+            .magic-panel, .scroll-panel {
+                padding: 35px 20px;
+            }
+            .magic-panel h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="disney-container">
+        
+        <div class="magic-panel">
+            <div>
+                <h2>✨ Leave a Message ✨</h2>
+                <p>Have a question, or wish to share a tale? Send a scroll down the river or find me in the enchanted kingdoms below!</p>
+                
+                <div class="royal-details">
+                    <div class="royal-item">
+                        <span class="emoji">👑</span>
+                        <a href="tel:+60197120798"></a>
+                    </div>
+                    <div class="royal-item">
+                        <span class="emoji">💌</span>
+                        <a href="mailto:damiazahra@gmail.com"></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scroll-socials">
+                <h4>Magical Mirrors</h4>
+                
+                <a href="https://instagram.com/rubyberyys00" target="_blank" class="magic-link instagram">
+                    <span class="emoji">📸</span> Royal Instagram
+                </a>
+                
+                <a href="https://tiktok.com/@rubyberrys_" target="_blank" class="magic-link tiktok">
+                    <span class="emoji">🎵</span> Royal TikTok
+                </a>
+            </div>
+        </div>
+
+        <div class="scroll-panel">
+            <h3>Send a Royal Scroll</h3>
+            <form action="#" method="POST">
+                
+                <div class="magic-group">
+                    <label for="name">Your Royal Title / Name</label>
+                    <input type="text" id="name" name="name" placeholder="e.g., Princess Aurora" required>
+                </div>
+
+                <div class="magic-group">
+                    <label for="email">Enchanted Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="yourname@kingdom.com" required>
+                </div>
+
+                <div class="magic-group">
+                    <label for="message">Your Message to the Kingdom</label>
+                    <textarea id="message" name="message" rows="5" placeholder="Once upon a time..." required></textarea>
+                </div>
+
+                <button type="submit" class="pixie-btn">✨ Send Pixie Dust ✨</button>
+            </form>
+        </div>
+
+    </div>
+
+</body>
+</html>
